@@ -14,7 +14,7 @@ The skills call tools you install yourself. Which ones depend on the skill:
 | Skill | Tool it will use |
 |---|---|
 | [Parametric modelling](/docs/skills/parametric-modelling) | [OpenSCAD](https://openscad.org/) or [build123d](https://github.com/gumyr/build123d) |
-| [Slicing](/docs/skills/slicing) | [Orca Slicer](https://github.com/SoftFever/OrcaSlicer) or [Bambu Studio](https://github.com/bambulab/BambuStudio) |
+| [Slicing](/docs/skills/slicing) | [Bambu Studio](https://github.com/bambulab/BambuStudio) 2.9.1 or later |
 | [Bambu printer control](/docs/skills/bambu-printer-control) | A Bambu Lab printer on your network |
 
 ## Installing a skill
