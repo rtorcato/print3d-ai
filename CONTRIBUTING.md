@@ -11,7 +11,7 @@ pnpm check   # Biome
 
 ## Commit messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(hallmark): handle empty palette`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
+This project uses [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(mesh-checks): handle empty mesh`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
 ## Pull requests
 
