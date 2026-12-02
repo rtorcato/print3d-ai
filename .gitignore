@@ -5,3 +5,8 @@ node_modules/
 # docs site
 apps/docs/build/
 apps/docs/.docusaurus/
+
+# generated models and slicer output
+output/
+*.gcode
+*.gcode.3mf
