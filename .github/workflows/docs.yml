@@ -25,6 +25,7 @@ jobs:
       worker-name: print3d-ai-docs
       base-path: /print3d-ai/
       route: docs.torcato.dev/print3d-ai/*
+      node-version: '24'
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
