@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 .claude/settings.local.json
+
+# docs site
+apps/docs/build/
+apps/docs/.docusaurus/
