@@ -13,10 +13,18 @@ Slice a model from the command line with [Bambu Studio](https://github.com/bambu
 
 ## Which slicer
 
-- **Bambu Studio 2.9.1 or later** is the slicer for the Bambu Lab H3C. It is the only one with an H3C profile ([release notes](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70)).
-- **[Orca Slicer](https://github.com/SoftFever/OrcaSlicer): not yet for the H3C.** No Orca release has an H3C profile ([pull request](https://github.com/OrcaSlicer/OrcaSlicer/pull/17273)). It may work for other Bambu printers; this page does not cover them.
+- **Bambu Studio 2.9.1 or later** is the slicer for the Bambu Lab H3C, and the only one with an H3C profile ([release notes](https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70)). 2.9.2 is recommended.
+- **[Orca Slicer](https://github.com/SoftFever/OrcaSlicer): not yet for the H3C.** No Orca release has an H3C profile ([pull request](https://github.com/OrcaSlicer/OrcaSlicer/pull/17273)).
 
-Whether Bambu Studio's command-line mode can slice for the H3C on macOS is still being checked ([issue #10](https://github.com/rtorcato/print3d-ai/issues/10)), so the scope below is a plan, not a promise.
+## What the spike found
+
+A research spike ([issue #10](https://github.com/rtorcato/print3d-ai/issues/10)) tested headless slicing for the H3C on macOS (Apple silicon, Bambu Studio 2.9.1 and 2.9.2). It works, with these conditions:
+
+- The command line needs profiles flattened into one file. With the stock presets it exits cleanly but the output is wrong (0 g filament).
+- The bed type must be set by hand to Textured PEI. The default, Cool Plate, is not supported by the H3C.
+- Pass settings as JSON, not a CLI-written 3MF project, which fails with "no valid nozzle".
+
+**Not yet tested:** that the output opens in Bambu Studio, and that it can be sent to the printer. Both wait for a test on a real H3C. The Linux leg is also untested.
 
 ## Planned scope
 
