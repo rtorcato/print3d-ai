@@ -13,7 +13,7 @@ concurrency:
 permissions:
   contents: read
 
-# One job named `lint`: Biome, the repo-tooling doctor (its two findings that don't
+# One job named `lint`: Biome, the skill check and tests, the repo-tooling doctor (its two findings that don't
 # apply here are declared in .repo-tooling.json), then the docs typecheck and build,
 # so a PR with a type error or a broken docs link cannot go green.
 # `ci` is the single gate for branch protection.
@@ -29,6 +29,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm check:skills
+      - run: pnpm test
       - run: pnpm doctor:repo
       - run: pnpm --filter @rtorcato/print3d-ai-docs typecheck
       - run: pnpm --filter @rtorcato/print3d-ai-docs build
