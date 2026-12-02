@@ -13,8 +13,9 @@ concurrency:
 permissions:
   contents: read
 
-# One job named `lint`: Biome, then the repo-tooling doctor (report only: its
-# TypeScript and dependabot-automerge findings don't apply to a skills repo yet).
+# One job named `lint`: Biome, the repo-tooling doctor (its two findings that don't
+# apply here are declared in .repo-tooling.json), then the docs typecheck and build,
+# so a PR with a type error or a broken docs link cannot go green.
 # `ci` is the single gate for branch protection.
 jobs:
   lint:
@@ -29,7 +30,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm doctor:repo
-        continue-on-error: true
+      - run: pnpm --filter @rtorcato/print3d-ai-docs typecheck
+      - run: pnpm --filter @rtorcato/print3d-ai-docs build
 
   # Single gate for branch protection: fails unless every job above passed.
   ci:

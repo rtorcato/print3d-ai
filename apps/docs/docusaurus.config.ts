@@ -16,7 +16,7 @@ const config: Config = {
 	organizationName: 'rtorcato',
 	projectName: 'print3d-ai',
 
-	onBrokenLinks: 'warn',
+	onBrokenLinks: 'throw',
 
 	markdown: {
 		format: 'detect',

@@ -33,7 +33,10 @@
     "mcp": {
       "recommended": []
     },
-    "exceptions": {},
+    "exceptions": {
+      "Dependabot": "Dependabot PRs here are labelled ai-review and go through agent review before a merge, so there is no dependabot-automerge workflow.",
+      "TypeScript": "No root TypeScript: the repo ships skills, and the only TypeScript is the docs site, which has its own tsconfig in apps/docs."
+    },
     "dependabot": {
       "onPr": "label",
       "label": "ai-review"
