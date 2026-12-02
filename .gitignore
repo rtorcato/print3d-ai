@@ -10,3 +10,4 @@ apps/docs/.docusaurus/
 output/
 *.gcode
 *.gcode.3mf
+*.stl
