@@ -1,7 +1,7 @@
 {
-	"h3c": {
-		"name": "Bambu Lab H3C",
-		"build_volume_mm": [330, 320, 325],
-		"source": "https://us.store.bambulab.com/products/h3c (Bambu Lab store: feature text and FAQ, 'maximum build volume is 330 x 320 x 325 mm'), checked 2026-12-02. The same page's spec table still lists the H2D figures (325 x 320 x 325 single nozzle); treat that table as a template leftover."
-	}
+  "h3c": {
+    "name": "Bambu Lab H3C",
+    "build_volume_mm": [330, 320, 325],
+    "source": "https://us.store.bambulab.com/products/h3c (Bambu Lab store: feature text and FAQ, 'maximum build volume is 330 x 320 x 325 mm'), checked 2026-12-02. The same page's spec table still lists the H2D figures (325 x 320 x 325 single nozzle); treat that table as a template leftover."
+  }
 }
