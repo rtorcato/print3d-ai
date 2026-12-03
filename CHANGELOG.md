@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `mesh-checks` skill: watertight, normals, degenerate faces, shells, units and fit against the Bambu Lab H3C build volume (330 x 320 x 325 mm, per-printer in `printers.json`), with opt-in repair into `output/`
 - Docs site at [docs.torcato.dev/print3d-ai](https://docs.torcato.dev/print3d-ai/) (Docusaurus in `apps/docs`), with getting-started, intro and one page per planned skill, deployed to Cloudflare by `docs.yml`
 - README rewritten around the skills and the docs site
 - Brand assets in `brand/`: banner (light, dark, mobile), social card and favicon from brand-kit, with `brand/render.sh` to regenerate them
