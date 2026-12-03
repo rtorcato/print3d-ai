@@ -154,3 +154,35 @@ describe('check-skills: printer secrets', () => {
 		)
 	})
 })
+
+describe('check-skills: companions.json', () => {
+	const good = {
+		name: 'openscad',
+		source: 'a/b',
+		licence: 'MIT',
+		package: 'openscad-mcp',
+		version: '1.2.3',
+		ref: 'a'.repeat(40),
+		screened: '2026-12-02',
+		screen: { runs: 'r', reads: 'r', sends: 'nothing' },
+	}
+	const list = (...companions) => JSON.stringify({ companions })
+
+	it('passes a valid companions.json', () => {
+		assert.deepEqual(errors({ 'companions.json': list(good) }), [])
+	})
+
+	it('flags an unpinned or unscreened companion', () => {
+		assert.match(errors({ 'companions.json': list({ ...good, version: 'latest' }) })[0], /version/)
+		assert.match(errors({ 'companions.json': list({ ...good, screen: {} }) })[0], /screen\.runs/)
+	})
+
+	it('flags a printer-control MCP', () => {
+		const bambu = { ...good, name: 'bambu', package: 'bambu-mcp' }
+		assert.match(errors({ 'companions.json': list(bambu) })[0], /printer-control/)
+	})
+
+	it('flags invalid JSON', () => {
+		assert.match(errors({ 'companions.json': '{' })[0], /^companions\.json: /)
+	})
+})

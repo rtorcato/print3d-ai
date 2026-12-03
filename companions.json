@@ -1,0 +1,38 @@
+{
+  "$comment": "Companion MCP servers, installed from PyPI at a pinned version, never copied here. `version` is the PyPI release and `ref` the upstream commit it was tagged from; bump both on purpose and re-screen. No printer-control MCP is listed (check:skills refuses one). Read by scripts/install-companions.mjs.",
+  "companions": [
+    {
+      "name": "openscad",
+      "source": "RobertCoop/openscad-mcp",
+      "licence": "MIT",
+      "package": "openscad-mcp",
+      "version": "0.6.1",
+      "ref": "258c8a4553b62d0d1df1a37aa54c218ef3de5689",
+      "needs": ["openscad"],
+      "screened": "2026-12-02",
+      "screen": {
+        "runs": "A Python stdio server (uvx). Starts the local OpenSCAD binary as a subprocess with a timeout and memory limit; no shell.",
+        "reads": "The .scad files and include paths it is given. Set MCP_ALLOWED_PATHS to confine reads; unset means no path check. Caches renders under ~/.cache/openscad-mcp.",
+        "sends": "Nothing. No network calls in the server; stdio by default (HTTP only if MCP_TRANSPORT is set)."
+      },
+      "note": "Ships an openscad-design SKILL.md, installed with its Claude Code plugin"
+    },
+    {
+      "name": "build123d",
+      "source": "pzfreo/build123d-mcp",
+      "licence": "Apache-2.0",
+      "package": "build123d-mcp",
+      "version": "0.3.91",
+      "ref": "48a7dba3a607ca4f1cab6a8ea798160fdb2c8162",
+      "python": "3.12",
+      "needs": [],
+      "screened": "2026-12-02",
+      "screen": {
+        "runs": "A Python stdio server (uvx). exec()s model code the agent writes, behind an import allowlist, restricted builtins and a timeout (security.md). Never pass --no-sandbox or --allow-all-imports.",
+        "reads": "Files it is asked to load or export. Its install_skill tool writes a skill into the current project only when called.",
+        "sends": "Nothing. No HTTP client; the optional live viewer uses a local Unix socket. stdio by default (HTTP only if BUILD123D_TRANSPORT is set, bound to 127.0.0.1)."
+      },
+      "note": "Pinned to the latest stable release; 0.4.0 is still a release candidate"
+    }
+  ]
+}

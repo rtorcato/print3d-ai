@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateCompanions } from './install-companions.mjs'
 
 const MAX_BYTES = 1024 * 1024
 const LICENCE = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'LICENCE.md', 'LICENCE.txt']
@@ -130,6 +131,16 @@ export function checkSkills(root) {
 				if (!placeholder(m[1]) && /\d/.test(m[1]) && !SERIAL_EXACT.test(m[1]))
 					fail(`${at}: looks like a printer serial number`)
 		})
+	}
+
+	// companions.json (issue #20): pinned, screened, and no printer-control MCP.
+	const companions = join(root, 'companions.json')
+	if (existsSync(companions)) {
+		try {
+			validateCompanions(JSON.parse(readFileSync(companions, 'utf8')))
+		} catch (e) {
+			fail(`companions.json: ${e.message}`)
+		}
 	}
 
 	return { errors, skills: dirs.length }

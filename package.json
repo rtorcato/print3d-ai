@@ -16,6 +16,7 @@
     "lint": "biome lint .",
     "format": "biome format .",
     "check:skills": "node scripts/check-skills.mjs",
+    "install:companions": "node scripts/install-companions.mjs",
     "test": "node --test \"scripts/*.test.mjs\" \"skills/*/scripts/**/*.test.mjs\"",
     "doctor:repo": "repo-tooling doctor --offline"
   },
