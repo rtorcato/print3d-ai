@@ -1,0 +1,58 @@
+---
+sidebar_position: 3
+title: Companion MCP servers
+---
+
+# Companion MCP servers
+
+Companions are third-party MCP servers that pair with the [parametric modelling](/docs/skills/parametric-modelling) skill. They are installed from PyPI at a pinned version, never copied into print3d-ai. Each one is pinned in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) to an exact release and the upstream commit it was tagged from, so a bump is a deliberate change that gets screened again.
+
+## Install
+
+You need [Claude Code](https://docs.claude.com/en/docs/claude-code) (`claude`) and [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx`). The OpenSCAD server also needs [OpenSCAD](https://openscad.org/downloads.html) itself. The script warns about anything missing.
+
+From a clone of the repo:
+
+```bash
+node scripts/install-companions.mjs            # this project only (Claude Code "local" scope)
+node scripts/install-companions.mjs --global   # every project ("user" scope)
+node scripts/install-companions.mjs --dry-run  # print the commands, change nothing
+```
+
+The script runs `claude mcp add` once per server, so you can run the same commands by hand:
+
+```bash
+claude mcp add openscad -- uvx openscad-mcp@0.6.1
+claude mcp add build123d -- uvx --python 3.12 build123d-mcp@0.3.91
+```
+
+Re-running is safe: a server already registered under the same name is left alone. To move to a new pin, run `claude mcp remove <name>` first. Check a server with `claude mcp get <name>`.
+
+## The companions
+
+| Server | Source | Licence | Pinned |
+|---|---|---|---|
+| `openscad` | [RobertCoop/openscad-mcp](https://github.com/RobertCoop/openscad-mcp) | MIT | 0.6.1 |
+| `build123d` | [pzfreo/build123d-mcp](https://github.com/pzfreo/build123d-mcp) | Apache-2.0 | 0.3.91 |
+
+### openscad
+
+Renders, measures and exports OpenSCAD models, and judges printability.
+
+- **Runs:** a Python server over stdio, which starts your local OpenSCAD binary with a timeout and a memory limit.
+- **Reads:** the `.scad` files and include paths it is given. With `MCP_ALLOWED_PATHS` unset it checks no paths, so set it to your project folders. It caches renders under `~/.cache/openscad-mcp`.
+- **Sends:** nothing. The server makes no network calls.
+
+It also ships an `openscad-design` skill, which comes with its Claude Code plugin (`/plugin install openscad-mcp@openscad-mcp`), not with this script.
+
+### build123d
+
+Builds, inspects and exports build123d models in a live session.
+
+- **Runs:** a Python server over stdio that executes the model code your agent writes. That code runs behind an import allowlist, restricted builtins and a timeout (see its [security notes](https://github.com/pzfreo/build123d-mcp/blob/main/security.md)). Never start it with `--no-sandbox` or `--allow-all-imports`.
+- **Reads:** the files it is asked to load or export. Its `install_skill` tool writes a skill into the current project, but only when called.
+- **Sends:** nothing. It has no HTTP client, and its optional live viewer uses a local Unix socket.
+
+## What is not listed
+
+No printer-control MCP is listed. That waits for the hardware spike, and `pnpm check:skills` refuses one in `companions.json`. One that ships a certificate extracted from Bambu Connect will never be listed.

@@ -17,6 +17,8 @@ const sidebars: SidebarsConfig = {
 		'skills/slicing',
 		'skills/bambu-printer-control',
 		'skills/print-troubleshooting',
+		label('Companions'),
+		'companions',
 	],
 }
 
