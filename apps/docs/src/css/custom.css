@@ -10,7 +10,7 @@
 	--p3d-accent-ink: #be123c;
 }
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-color-primary: #fb7185;
 	--jt-accent: #fb7185;
 }
@@ -70,9 +70,6 @@
 }
 
 /* Sidebar section and group labels. Not links. */
-.theme-doc-sidebar-container .menu {
-	overflow-x: hidden;
-}
 .jt-nav-label {
 	display: block;
 	font-variant-caps: all-small-caps;

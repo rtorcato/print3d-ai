@@ -1,0 +1,6 @@
+# Synced from releases on build
+docs/changelog.md
+
+# Docusaurus build artifacts
+build/
+.docusaurus/
