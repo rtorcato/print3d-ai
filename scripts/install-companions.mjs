@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Registers every companion MCP server in companions.json with Claude Code
-// (`claude mcp add`), each run through `uvx` at its pinned PyPI version.
+// (`claude mcp add`), each run through `uvx` at its pinned PyPI version, with `--exclude-newer`
+// so transitive dependencies are frozen to a date too.
 // Ported from design-ai's install-companions.mjs, which installs skills instead.
 // Never edits .claude/settings.json. Node built-ins only.
 //
@@ -46,6 +47,10 @@ export function validateCompanions(data) {
 		if (!VERSION.test(c.version ?? ''))
 			throw new Error(`${id}: version must be an exact x.y.z release`)
 		if (!SHA.test(c.ref ?? '')) throw new Error(`${id}: ref must be a full commit SHA`)
+		if (!DATE.test(c.excludeNewer ?? ''))
+			throw new Error(`${id}: excludeNewer must be a YYYY-MM-DD date (uvx --exclude-newer)`)
+		if (c.excludeNewer < (c.screened ?? ''))
+			throw new Error(`${id}: excludeNewer must not be before screened`)
 		if (c.python !== undefined && !PYTHON.test(c.python))
 			throw new Error(`${id}: bad python: ${c.python}`)
 		if (c.needs !== undefined) {
@@ -70,7 +75,12 @@ export function loadCompanions(path = LIST) {
 
 /** argv for `uvx` that runs the pinned server. */
 export function serverArgs(c) {
-	return [...(c.python ? ['--python', c.python] : []), `${c.package}@${c.version}`]
+	return [
+		'--exclude-newer',
+		c.excludeNewer,
+		...(c.python ? ['--python', c.python] : []),
+		`${c.package}@${c.version}`,
+	]
 }
 
 /** argv for `claude` that registers the server. */

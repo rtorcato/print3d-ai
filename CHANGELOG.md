@@ -11,4 +11,5 @@
 - repo-tooling and repo-ai dev dependencies, Biome, and CI (`ci.yml`) with a single `ci` gate job
 
 ### Changed
+- Companions pin transitive dependencies too: each entry in `companions.json` has an `excludeNewer` date passed to `uvx --exclude-newer`, and `check:skills` requires it (issue #35)
 - Node 24 everywhere: `.nvmrc`, `engines` (root and `apps/docs`), `ci.yml` and the docs deploy in `docs.yml` (Node 22 reaches end of life in April 2027)

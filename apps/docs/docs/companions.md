@@ -5,7 +5,7 @@ title: Companion MCP servers
 
 # Companion MCP servers
 
-Companions are third-party MCP servers that pair with the [parametric modelling](/docs/skills/parametric-modelling) skill. They are installed from PyPI at a pinned version, never copied into print3d-ai. Each one is pinned in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) to an exact release and the upstream commit it was tagged from, so a bump is a deliberate change that gets screened again.
+Companions are third-party MCP servers that pair with the [parametric modelling](/docs/skills/parametric-modelling) skill. They are installed from PyPI at a pinned version, never copied into print3d-ai. Each one is pinned in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) to an exact release and the upstream commit it was tagged from, so a bump is a deliberate change that gets screened again. Each also carries an `excludeNewer` date, passed as `uvx --exclude-newer`, so the server's own dependencies resolve to what existed when it was screened instead of whatever is newest on PyPI at install time. It is bumped together with the version.
 
 ## Install
 
@@ -22,8 +22,8 @@ node scripts/install-companions.mjs --dry-run  # print the commands, change noth
 The script runs `claude mcp add` once per server, so you can run the same commands by hand:
 
 ```bash
-claude mcp add openscad -- uvx openscad-mcp@0.6.1
-claude mcp add build123d -- uvx --python 3.12 build123d-mcp@0.3.91
+claude mcp add openscad -- uvx --exclude-newer 2026-12-03 openscad-mcp@0.6.1
+claude mcp add build123d -- uvx --exclude-newer 2026-12-03 --python 3.12 build123d-mcp@0.3.91
 ```
 
 Re-running is safe: a server already registered under the same name is left alone. To move to a new pin, run `claude mcp remove <name>` first. Check a server with `claude mcp get <name>`.

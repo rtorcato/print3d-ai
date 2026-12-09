@@ -1,5 +1,5 @@
 {
-  "$comment": "Companion MCP servers, installed from PyPI at a pinned version, never copied here. `version` is the PyPI release and `ref` the upstream commit it was tagged from; bump both on purpose and re-screen. No printer-control MCP is listed (check:skills refuses one). Read by scripts/install-companions.mjs.",
+  "$comment": "Companion MCP servers, installed from PyPI at a pinned version, never copied here. `version` is the PyPI release and `ref` the upstream commit it was tagged from; bump both on purpose and re-screen. `excludeNewer` is a date passed to `uvx --exclude-newer`, so transitive dependencies resolve to what existed then, not whatever is newest on PyPI at install; bump it together with the version, never before `screened`. No printer-control MCP is listed (check:skills refuses one). Read by scripts/install-companions.mjs.",
   "companions": [
     {
       "name": "openscad",
@@ -8,6 +8,7 @@
       "package": "openscad-mcp",
       "version": "0.6.1",
       "ref": "258c8a4553b62d0d1df1a37aa54c218ef3de5689",
+      "excludeNewer": "2026-12-03",
       "needs": ["openscad"],
       "screened": "2026-12-02",
       "screen": {
@@ -24,6 +25,7 @@
       "package": "build123d-mcp",
       "version": "0.3.91",
       "ref": "48a7dba3a607ca4f1cab6a8ea798160fdb2c8162",
+      "excludeNewer": "2026-12-03",
       "python": "3.12",
       "needs": [],
       "screened": "2026-12-02",

@@ -16,6 +16,7 @@ const good = {
 	version: '1.2.3',
 	ref: 'a'.repeat(40),
 	screened: '2026-12-02',
+	excludeNewer: '2026-12-03',
 	screen: { runs: 'r', reads: 'r', sends: 'nothing' },
 }
 const check = (c) => validateCompanions({ companions: [c] })
@@ -38,6 +39,8 @@ test('buildArgs pins the version and maps --global to user scope', () => {
 		'demo',
 		'--',
 		'uvx',
+		'--exclude-newer',
+		'2026-12-03',
 		'demo-mcp@1.2.3',
 	])
 	assert.deepEqual(buildArgs({ ...good, python: '3.12' }, { global: true }).slice(2), [
@@ -46,6 +49,8 @@ test('buildArgs pins the version and maps --global to user scope', () => {
 		'demo',
 		'--',
 		'uvx',
+		'--exclude-newer',
+		'2026-12-03',
 		'--python',
 		'3.12',
 		'demo-mcp@1.2.3',
@@ -70,6 +75,13 @@ test('validateCompanions requires a licence, a screen date and all three screen 
 	assert.throws(() => check({ ...good, screened: 'today' }), /screened/)
 	for (const k of ['runs', 'reads', 'sends'])
 		assert.throws(() => check({ ...good, screen: { ...good.screen, [k]: '' } }), /screen\./)
+})
+
+test('validateCompanions requires excludeNewer, a date not before screened', () => {
+	const { excludeNewer: _, ...rest } = good
+	assert.throws(() => check(rest), /excludeNewer/)
+	assert.throws(() => check({ ...good, excludeNewer: 'latest' }), /excludeNewer/)
+	assert.throws(() => check({ ...good, excludeNewer: '2026-12-01' }), /before screened/)
 })
 
 test('validateCompanions refuses printer-control MCPs and duplicates', () => {
