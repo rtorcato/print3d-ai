@@ -25,7 +25,7 @@ r_in = (cable_d + clearance) / 2
 r_out = r_in + wall
 axis_z = base_t + r_in  # ring centre height
 assert opening < 2 * r_in, "opening must be narrower than the bore"
-assert length / 2 - hole_inset > r_out, "screw holes would cut the ring"
+assert length / 2 - hole_inset - hole_d / 2 > r_out, "screw holes would cut the ring"
 
 BOTTOM = (Align.CENTER, Align.CENTER, Align.MIN)
 
