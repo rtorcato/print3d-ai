@@ -1,5 +1,5 @@
 {
-  "$comment": "Companion MCP servers, installed from PyPI at a pinned version, never copied here. `version` is the PyPI release and `ref` the upstream commit it was tagged from; bump both on purpose and re-screen. No printer-control MCP is listed (check:skills refuses one). Read by scripts/install-companions.mjs.",
+  "$comment": "Companion MCP servers, installed from PyPI at a pinned version, never copied here. `version` is the PyPI release and `ref` the upstream commit it was tagged from; bump both on purpose and re-screen; `pnpm check:companions` (CI) fails if `ref` isn't the upstream tag for `version`. No printer-control MCP is listed (check:skills refuses one). Read by scripts/install-companions.mjs.",
   "companions": [
     {
       "name": "openscad",
