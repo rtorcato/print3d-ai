@@ -53,6 +53,26 @@ Builds, inspects and exports build123d models in a live session.
 - **Reads:** the files it is asked to load or export. Its `install_skill` tool writes a skill into the current project, but only when called.
 - **Sends:** nothing. It has no HTTP client, and its optional live viewer uses a local Unix socket.
 
+#### Sandbox trust boundary
+
+The build123d server is the one companion that runs code your agent generates, so it is only as safe as its upstream sandbox. Installing it is your opt-in to that trust. print3d-ai does not add isolation of its own.
+
+What the sandbox does, per the upstream [security notes](https://github.com/pzfreo/build123d-mcp/blob/main/security.md):
+
+- Rejects imports outside a short allowlist (`build123d`, `math`, `numpy`, `typing`, `collections`, `itertools`, `functools`, `copy`), plus calls to `eval`, `exec`, `open` and `getattr`, and explicit dunder attribute access.
+- Replaces the builtins with a restricted copy, as a second layer.
+- Stops a call after a wall-clock timeout (30 seconds by default).
+
+What it does not do:
+
+- It is not an OS-level sandbox. Everything runs in the server's own Python process, as your user, with your file and network access. The checks are filters, and upstream lists known limits.
+- It sets no memory limit, and a timed-out call's thread keeps running. Treat the session as dirty and reset it.
+- It is built for local development with one trusted user. Upstream says it is not designed for multi-tenant or production use.
+
+Practical advice: don't ask your agent to model from untrusted files or web pages, since prompt injection is the threat the sandbox targets. If you can't avoid that, run the server in a container with no network and a read-only mount. Upstream recommends this.
+
+When the pin in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) moves, re-read the upstream security notes first. A weaker sandbox in a new version is a reason not to bump.
+
 ## What is not listed
 
 No printer-control MCP is listed. That waits for the hardware spike, and `pnpm check:skills` refuses one in `companions.json`. One that ships a certificate extracted from Bambu Connect will never be listed.
