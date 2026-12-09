@@ -5,7 +5,7 @@ title: Companion MCP servers
 
 # Companion MCP servers
 
-Companions are third-party MCP servers that pair with the [parametric modelling](/docs/skills/parametric-modelling) skill. They are installed from PyPI at a pinned version, never copied into print3d-ai. Each one is pinned in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) to an exact release and the upstream commit it was tagged from, so a bump is a deliberate change that gets screened again.
+Companions are third-party MCP servers that pair with the [parametric modelling](/docs/skills/parametric-modelling) skill. They are installed from PyPI at a pinned version, never copied into print3d-ai. Each one is pinned in [`companions.json`](https://github.com/rtorcato/print3d-ai/blob/main/companions.json) to an exact release and the upstream commit it was tagged from, so a bump is a deliberate change that gets screened again. CI runs `pnpm check:companions`, which fails unless PyPI has that release, its project links (and publish provenance, where the package has it) name the pinned source repo, and the upstream `v<version>` tag points at the pinned commit.
 
 ## Install
 
