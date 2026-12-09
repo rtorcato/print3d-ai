@@ -30,6 +30,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm check:skills
+      # Network: pinned companions vs PyPI and their upstream tags (issue #36).
+      - run: pnpm check:companions
       - run: pnpm test
       - run: pnpm doctor:repo
       - run: pnpm --filter @rtorcato/print3d-ai-docs typecheck
