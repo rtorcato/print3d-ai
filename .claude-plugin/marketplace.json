@@ -1,0 +1,15 @@
+{
+  "name": "print3d-ai",
+  "description": "Agent skills for 3D printing: parametric modelling, mesh checks, slicing and print troubleshooting for the Bambu Lab H3C.",
+  "owner": {
+    "name": "Richard Torcato",
+    "url": "https://github.com/rtorcato"
+  },
+  "plugins": [
+    {
+      "name": "print3d-ai",
+      "source": "./",
+      "description": "Skills under skills/: parametric-modelling, mesh-checks, slicing and print-troubleshooting. Unversioned: tracks main."
+    }
+  ]
+}

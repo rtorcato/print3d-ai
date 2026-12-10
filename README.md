@@ -25,7 +25,20 @@ Agent skills for 3D printing: parametric modelling, mesh checks, slicing and Bam
 
 ## Install
 
-Install instructions will be added here when the first skill ships.
+As a Claude Code plugin:
+
+```
+/plugin marketplace add rtorcato/print3d-ai
+/plugin install print3d-ai@print3d-ai
+```
+
+Or with the skills CLI, for any agent that reads `SKILL.md`:
+
+```
+npx skills add https://github.com/rtorcato/print3d-ai
+```
+
+The plugin is unversioned and follows `main`.
 
 ## Documentation
 
