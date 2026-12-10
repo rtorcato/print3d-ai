@@ -164,6 +164,7 @@ describe('check-skills: companions.json', () => {
 		version: '1.2.3',
 		ref: 'a'.repeat(40),
 		screened: '2026-12-02',
+		excludeNewer: '2026-12-03',
 		screen: { runs: 'r', reads: 'r', sends: 'nothing' },
 	}
 	const list = (...companions) => JSON.stringify({ companions })
