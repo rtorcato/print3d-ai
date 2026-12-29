@@ -1,24 +1,35 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs'
 
-type Html = { type: 'html'; value: string; defaultStyle?: boolean }
-const label = (text: string): Html => ({
-	type: 'html',
-	value: `<span class="jt-nav-label jt-nav-label--section">${text}</span>`,
+// Section titles use the shared `jt-sidebar-section` class (shared-docs theme.css): a
+// non-collapsible category whose label is styled by the theme, not by local CSS.
+type Section = {
+	type: 'category'
+	label: string
+	className: string
+	collapsible: false
+	collapsed: false
+	items: string[]
+}
+const section = (label: string, items: string[]): Section => ({
+	type: 'category',
+	label,
+	className: 'jt-sidebar-section',
+	collapsible: false,
+	collapsed: false,
+	items,
 })
 
 const sidebars: SidebarsConfig = {
 	docs: [
-		label('Get started'),
-		'intro',
-		'getting-started',
-		label('Skills'),
-		'skills/parametric-modelling',
-		'skills/mesh-checks',
-		'skills/slicing',
-		'skills/bambu-printer-control',
-		'skills/print-troubleshooting',
-		label('Companions'),
-		'companions',
+		section('Get started', ['intro', 'getting-started']),
+		section('Skills', [
+			'skills/parametric-modelling',
+			'skills/mesh-checks',
+			'skills/slicing',
+			'skills/bambu-printer-control',
+			'skills/print-troubleshooting',
+		]),
+		section('Companions', ['companions']),
 	],
 }
 
